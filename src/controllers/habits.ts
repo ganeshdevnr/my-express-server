@@ -43,6 +43,8 @@ export const createHabit = async (req: Request<HabitParams, unknown, CreateHabit
 
 
     } catch (error) {
+
+        console.log(JSON.stringify(error, null, 2))
         next(error)
     }
 

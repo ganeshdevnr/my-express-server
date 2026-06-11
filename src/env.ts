@@ -6,6 +6,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().startsWith('postgres://'),
   PORT: z.coerce.number().default(3000),
   JWT_SECRET: z.string().min(32),
+  APP_STAGE: z.enum(['dev', 'test', 'prod']).default('dev')
 });
 
 

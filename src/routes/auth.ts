@@ -62,7 +62,7 @@ router.post(`/signin`, [validateBody(signInSchema)], async (req: Request, res: R
         return res.status(401).json({ message: "Invalid Credentials" })
     }
 
-    const isValid = bcrypt.compare(password, user.password)
+    const isValid = await bcrypt.compare(password, user.password)
 
     if (!isValid) {
         return res.status(401).json({ message: "Invalid Credentials" })

@@ -5,6 +5,7 @@ import morgan from 'morgan'
 import authRouter from './routes/auth.ts'
 import authMiddleware from './middleware/auth.ts'
 import habitsRouter from './routes/habits.ts'
+import { env } from './env.ts'
 
 const app = express()
 
@@ -13,7 +14,10 @@ const app = express()
 app.use(helmet())
 app.use(cors())
 app.use(express.json())
-app.use(morgan('dev'))
+
+if (env.APP_STAGE !== 'test') {
+  app.use(morgan('dev'))
+} 
 
 
 app.use('/api/auth', authRouter)

@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "node --watch --env-file=.env src/server.ts",
     "db:push": "node --env-file=.env --experimental-strip-types node_modules/drizzle-kit/bin.cjs push",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --env-file-if-exists=.env.test ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "node --env-file-if-exists=.env.test ./node_modules/vitest/vitest.mjs run test/integration",
+    "test:db:push": "node --env-file=.env.test --experimental-strip-types node_modules/drizzle-kit/bin.cjs push"
   },
   "keywords": [],
   "author": "",
@@ -31,6 +35,9 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.10",
     "@types/pg": "^8.20.0",
-    "drizzle-kit": "^0.31.10"
+    "@types/supertest": "^7.2.0",
+    "drizzle-kit": "^0.31.10",
+    "supertest": "^7.2.2",
+    "vitest": "^4.1.8"
   }
 }

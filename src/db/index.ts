@@ -5,6 +5,6 @@ import * as schema from './schema.ts'
 
 
 
-const pool = new Pool({ connectionString: env.DATABASE_URL })
+export const pool = new Pool({ connectionString: env.DATABASE_URL })
 
 export const db = drizzle(pool, { schema })
