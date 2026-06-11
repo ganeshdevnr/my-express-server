@@ -4,7 +4,7 @@ import helmet from 'helmet'
 import morgan from 'morgan'
 import authRouter from './routes/auth.ts'
 import authMiddleware from './middleware/auth.ts'
-
+import habitsRouter from './routes/habits.ts'
 
 const app = express()
 
@@ -17,6 +17,7 @@ app.use(morgan('dev'))
 
 
 app.use('/api/auth', authRouter)
+app.use('/api/habits', habitsRouter)
 
 
 app.get('/health', (req, res) => {
